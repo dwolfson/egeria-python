@@ -30,7 +30,8 @@ _VALID_HOST = re.compile(r"^(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Z
 
 APPS = {
     # name: (module run with `python -m`, port env var, default port, public URL env var)
-    "My Profile": ("my_egeria.my_profile", "MY_PROFILE_PORT", "8020", "MY_PROFILE_PUBLIC_URL"),
+    # The name is the page title users see; the app was renamed My Egeria (the entry point keeps its name).
+    "My Egeria": ("my_egeria.my_profile", "MY_PROFILE_PORT", "8020", "MY_PROFILE_PUBLIC_URL"),
 }
 
 
@@ -112,6 +113,6 @@ def _serve(name: str) -> None:
 
 
 def serve_my_profile() -> None:
-    """Console entry point: serve the My Profile app in the browser (port MY_PROFILE_PORT, default 8020)."""
-    _serve("My Profile")
+    """Console entry point: serve the My Egeria app in the browser (port MY_PROFILE_PORT, default 8020)."""
+    _serve("My Egeria")
 

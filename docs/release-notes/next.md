@@ -188,6 +188,7 @@ notes.
 
 ## Changed
 
+- **My Egeria's browser page is titled My Egeria** (it said My Profile). The command that serves it is still `serve_my_profile`, so nothing that starts it changes.
 - **No built-in password or admin credential in the library, from this release** (PY-33, PY-35; 6.3.0 still had the
   demo-password fallback). `resolve_egeria_credentials` no longer
   falls back to a built-in password, and the library's `ADMIN_USER` / `ADMIN_PASSWORD` reads and its settings model

@@ -59,3 +59,23 @@ async def test_direct_connection_uses_its_own_address():
         host = f"{client.host}:{client.port}"
     assert f'src="http://{host}/static/js/textual.js"' in page
     assert f'data-session-websocket-url="ws://{host}/ws"' in page
+
+
+def test_the_page_is_titled_my_egeria(monkeypatch):
+    """The browser tab shows the app's user-facing name, My Egeria, not its old name."""
+    import my_egeria.serve as serve
+
+    seen = {}
+
+    class FakeServer:
+        def __init__(self, command, **kwargs):
+            seen.update(kwargs, command=command)
+
+        def serve(self):
+            seen["served"] = True
+
+    monkeypatch.setattr(serve, "_server_class", lambda: FakeServer)
+    serve.serve_my_profile()
+    assert seen["title"] == "My Egeria"
+    assert seen["served"] and "my_egeria.my_profile" in seen["command"]
+
